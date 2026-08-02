@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html zu lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Erste Website</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>
+            Meine erste Webseite
+        </h1>
+        <nav>
+            <!-- Der Burger-Button -->
+            <button class="menu-toggle" id="menuToggle">☰</button>
+           
+            <!-- Navigation Links bekommen eine ID -->
+             <div class="nav-links" id="navLinks">
+                <a href="#uber-mich">Über mich</a>
+                <a href="#kontakt">Kontakt</a>
+             </div>
+        </nav>
+    </header>
+    <main>
+        <div class="karten-container">
+        <section id ="kontakt">
+            <h2>Kontakt</h2>
+            <p>Erreichbar unter: <a href="mailto:deine@email.de" class="kontakt-link">deine@email.de</a></p>
+
+            <form id="kontaktFormular">
+                <div class="form-gruppe">
+                    <label for="name">Dein Name:</label>
+                    <input type="text" id="name" name="name" placeholder="Max Mustermann" required>
+                </div>
+
+                <div class="form-gruppe">
+                    <label for="email">Deine Email:</label>
+                    <input type="email" id="email" name="email" placeholder="beispiel@domain.de" required>
+                </div>
+                <div class="form-gruppe">
+                    <label for="nachricht">Deine Nachricht:</label>
+                    <textarea id="nachricht" name="nachricht" rows="4" placeholder="Schreibe hier..." required>  
+                    </textarea>
+                </div>
+
+                <button type="submit" class="sende-button">Nachricht absenden</button>
+            </form>
+        </section>
+
+
+        <section id ="uber-mich">
+            <h2> Über mich </h2>
+            <p>Hallo, ich bin gerade dabei zu lernen</p>
+        </section>
+        </div>
+
+
+    </main>
+    <footer>
+        <p>&copy; 2026 Meine Webseite</p>
+    </footer>
+    <script>
+        // 1.Hole die Elemente aus dem HTML
+        const menuToggle= document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        // 2.Reagiere auf einem Klick auf dem Button 
+        menuToggle.addEventListener('click', () => {
+            console.log("Button wurde geklickt");
+            // Schalte die Klasse 'active' an und aus 
+            navLinks.classList.toggle('active');
+        });
+
+        // 1.Formular-Element in DOM (Document Object Model) greifen
+        const kontaktFormular = document.getElementById('kontaktFormular');
+
+
+        // 2.Einem Event Listener für das Absenden('submit') hinzufügen 
+        kontaktFormular.addEventListener('submit', function(event) {
+            // Verhindert, dass der Browser die Seite neu lädt
+            event.preventDefault();
+            
+            // Werte aus den Eingabefelder auslesen 
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const nachricht = document.getElementById('nachricht').value;
+
+            // Konsolen-Ausgabe zum Testen 
+            console.log("Formular abgeschickt;");
+            console.log("Name:", name);
+            console.log("E-Mail:", email);
+            console.log("Nachricht:", nachricht);
+
+            // Kleine Erfolgsmeldung anzeigen 
+            alert(`Vielen Dank, ${name}! Deine Nachricht wurde erfolgreich abgeschickt.`);
+
+            // Formularfehler nach dem Absenden wieder leeren 
+            kontaktFormular.reset();
+        });
+    </script>
+</body>
+</html>

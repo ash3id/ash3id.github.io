@@ -1,0 +1,169 @@
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body{
+    font-family: 'Inter', sans-serif;
+    color: #222222;
+    line-height: 1.6;
+    padding: 20px;
+    background-color: #121212;
+}
+h1 {
+    background-color: #34db74;
+    color: white;
+    padding: 15px;
+    border: 3px solid #2c3e50;
+    margin:  20px;
+}
+
+.kontakt-link{
+    color: pink;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    height: 80px;
+}
+ nav a {
+    text-decoration: none;
+    color: #ffffff;
+    font-weight: bold;
+    padding: 5px 10px;
+    transition: color 0.2s ease;
+ }
+
+ nav a:hover{
+    color: #41ca48;
+ }
+.karten-container{
+    display: flex;
+    gap: 20px;
+}
+
+.karten-container section{
+    background-color: #1e1e1e;
+    color: white;
+    padding: 20px;
+    border-radius: 8px;
+    flex: 1;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.karten-container section:hover{
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+}
+.menu-toggle{
+    /* Burger-button ist am Pc unsichtbar  */
+    display: none;
+    font-size: 28px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #ffffff;
+}
+ .nav-links{
+    display: flex;
+    gap: 15px;
+}
+/* Formular-Conatainer  */
+#kontakt form{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 400px;
+    margin: 20px auto;
+    text-align: left;
+}
+
+/* Einzelne Gruppen(Label + Input)  */
+.form-gruppe{
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+}
+
+/* Beschriftungen  */
+#kontakt label{
+    color: #ffffff;
+    font-size: 0.9rem;
+}
+
+/* Eingabefelder und Textarea stylen  */
+#kontakt input,
+#kontakt textarea{
+    background-color: #1e1e1e;
+    color: #ffffff;
+    border: 1px solid #444;
+    border-radius: 6px;
+    padding: 10px;
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+/* Wenn man in ein Feld klickt  */
+#kontakt input:focus,
+#kontakt textarea:focus{
+    outline: none;
+    border-color: #4CAF50;
+}
+
+/* Absende-Button  */
+.sende-button{
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 12px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.sende-button:hover{
+    background-color: #45a049;
+}
+
+
+
+
+
+
+
+@media (max-width: 600px){
+    .karten-container{
+        flex-direction: column;
+    }
+    
+    .menu-toggle{
+        display: block; /* Zeigt den Burger Button auf den Handy */
+    }
+
+    /* Verteckt die normalen Links */
+    .nav-links{
+        display: none !important;
+        flex-direction: column;
+        width: 100%;
+        margin-top: 10px;
+        margin: 0;
+        padding: 5px 0;
+    }
+
+    /* Wenn das Menü 'aktiv' geklickt wird, zeige die Links an */
+    .nav-links.active{
+        display: flex !important;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        margin-top:  10 px;
+    }
+}
+
